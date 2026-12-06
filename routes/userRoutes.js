@@ -9,7 +9,7 @@ router.route('/reg')
 })
 .post(async(req, res)=>{
     // post data 가져오기
-    const {userid, passwd, name, email} = req.body;
+    const {userid, passwd, name, email} = req.body; // 폼의 바디에서 가지고 오기
     if(!userid || !passwd|| !name|| !email) {
         return res.status(400).send('필수값이 입력되지 않았습니다.');
     }
@@ -18,10 +18,10 @@ router.route('/reg')
     //사용자 존재 여부 조회
     try{
         let sql = `select * from user where userid= '${userid}'`;
-        let [rows] = await dbConn.query(sql);
+        let [rows] = await dbConn.query(sql); // query 함수를 통해 명령문 실행
         if(rows.length > 0) {
             console.error('중복 아이디');
-            return res.render('register_res', {error: true, msg: '이미 사용중인 아이디 입니다.'});
+            return res.render('register_res', {error: true, msg: '이미 사용중인 아이디 입니다.'}); // 데이터를 ejs 파일에 결합해 보여주기
         }
     } catch(err) {
     console.error('쿼리 실행 오류:', err);
@@ -45,9 +45,9 @@ router.route('/reg')
     }
 });
 
-router.route('/rogin')
+router.route('/login')
 .get((req,res)=>{
-    res.render('rogin')
+    res.render('login')
 })
 .post(async(req, res)=>{
     // post data 가져오기
@@ -63,14 +63,15 @@ router.route('/rogin')
         let [rows] = await dbConn.query(sql);
         if(rows.length == 0) {
             console.error('로그인 실패');
-            return res.render('login_res', {error: true, msg: '어이디 또는 비밀번호가 일치하지 않습니다.'});
+            return res.render('login_res', {error: true, msg: '아이디 또는 비밀번호가 일치하지 않습니다.'});
         }
+        console.log('사용자 로그인:', userid)
         // 로그인 성공
         let name = rows[0].name; //name 값을 불러올 수 있음
-        // 새선에 사용자 정보 저장
+        // 세션에 사용자 정보 저장
         req.session.userid = userid;
         req.session.name = name;
-        return res.render('login_res', {error: false, msg: 'name'});
+        return res.render('login_res', {error: false, name: 'name'});
     } catch(err){
         console.error('select 쿼리 실행 오류 발생:', err);
         return res.status(400).send('쿼리 실행 오류');

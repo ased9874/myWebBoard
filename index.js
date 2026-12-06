@@ -23,6 +23,8 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.json()); //application/json 파싱
 app.use(express.urlencoded({extended:true})); // application/x-www-for-urlencoded 파싱
 
+
+//세션 설정
 const session = require('express-session');
 const crypto = require('crypto');
 app.use(session({
@@ -30,7 +32,7 @@ app.use(session({
     resave : false,
     saveUninitialized : true,
     cookie : {
-        maxAge: 1000*60*24
+        maxAge: 1000*60*60*24
     }
 }));
 
