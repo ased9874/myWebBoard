@@ -7,6 +7,11 @@
 </head>
 <body>
     <h1>게시판</h1>
+    <!-- 사용자 이름 및 로그아웃 버튼-->
+    <form action="/users/logout" method="post">
+        <%= name %>님 환영합니다.
+        <input type="submit" value="로그아웃">
+    </form>
     <table>
         <tr> 
             <th>번호</th>

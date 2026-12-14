@@ -67,7 +67,7 @@ router.route('/list{/*page}') //선택적 파라미터로 page값 받기
     try{
         let sql = `select idx, userid,title, reg_date, hit from board order by idx desc limit ${offset}, ${pageCount}`;
         let [rows] = await dbConn.query(sql)
-        return res.render('list', {rows : rows,page : page, totalPage : totalPage});
+        return res.render('list', {rows : rows, page : page,totalPage : totalPage,name : req.session.name});
     } catch (err) {
         console.error(`${page} 페이지 글목록 조회 오류:`, err);
         return res.status(400).send('게시판 목록 조회 오류')
