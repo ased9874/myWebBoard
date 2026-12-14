@@ -15,11 +15,15 @@ router.use((req, res, next) => {
 // 라우팅 설정
 router.route('/write')
 .get((req,res)=>{
-    res.render('write');
+    // 로그인한 사용자 아이디 전달
+    res.render('write', {userid : req.session.userid});
 })
 .post(async(req, res)=>{
+    // 세션에서 사용자 아이디 가져오기
+    const userid = req.session.userid;
+
     // post data 가져오기
-    const {userid, title, content} = req.body;
+    const {title, content} = req.body;
     if(!userid || !title|| !content) {
         return res.status(400).send('필수값이 입력되지 않았습니다.');
     }
@@ -30,7 +34,8 @@ router.route('/write')
         let sql = `insert into board values(NULL, '${userid}', '${title}', '${content}',0, NOW(),'')`;
         let [results] = await dbConn.query(sql);
         console.log('글쓰기 성공:', results);
-        return res.render('write_res', {error: false});
+        // 글 등록 후 목록으로 이동
+    return res.redirect('/board/list');
     } catch(err) {
     console.error('쿼리 실행 오류:', err);
     console.error('오류 코드:', err.code);
