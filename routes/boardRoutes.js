@@ -80,10 +80,11 @@ router.route('/list{/*page}') //선택적 파라미터로 page값 받기
 })
 
 // 글 보기
-router.route('/view/:idx')
+router.route('/view/:idx{/:page}')
 .get(async (req,res)=>{
-    // 글 번호 파라미터 받기
+    // 글 번호와 페이지 번호 받기
     let idx = req.params.idx;
+    let page = Number(req.params.page) || 0;
 
     //db 연결
     let dbConn = require('../db/dbConnect');
@@ -99,7 +100,7 @@ router.route('/view/:idx')
         if( rows.length == 0) return res.status(400).send('글이 존재하지 않습니다');
         //개행 처리
         rows[0].content = nl2br(rows[0].content);
-        return res.render('view', {row : rows[0]});
+        return res.render('view', {row : rows[0], page : page});
     } catch(err) {
         console.error(`${idx} 번호글 조회 오류:`, err)
         res.status(400).send('글 조회 오류')
