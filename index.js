@@ -8,10 +8,7 @@ const app = express();
 // 포트 설정
 const PORT = Number(process.env.PORT) || 3000;
 
-app.get('/', (req,res) => {
-    res.status(200);
-    res.send('mywebBoard');
-});
+
 // 뷰 엔진 설정
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
@@ -35,6 +32,17 @@ app.use(session({
         maxAge: 1000*60*60*24
     }
 }));
+
+// 메인 페이지
+app.get('/', (req, res) => {
+    // 로그인 여부 확인
+    if(req.session.userid) {
+        res.redirect('/board/list');
+    } else {
+        res.redirect('/users/login');
+    }
+});
+
 
 // 라우터 미들웨어 등록
 app.use('/users', require('./routes/userRoutes'));
