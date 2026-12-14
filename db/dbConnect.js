@@ -10,7 +10,8 @@ const dbConfig = {
     user: process.env.DBUSER,
     password: process.env.DBPASSWD,
     database: process.env.DATABASE,
-    connectionLimit: 5
+    connectionLimit: 5,
+    dataStrings : true
 };
 
 // 데이터베이스 연결 폼 생성
