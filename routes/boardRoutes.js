@@ -31,7 +31,7 @@ router.route('/write')
 });
 
 
-router.route('/list{/*page}') //선택적 팡라미터로 page값 받기
+router.route('/list{/*page}') //선택적 파라미터로 page값 받기
 .get(async (req, res) => {
     let page = req.params.page || 0; // page 가 없으면 0
     // db 연결 
@@ -45,9 +45,9 @@ router.route('/list{/*page}') //선택적 팡라미터로 page값 받기
         let sql = 'select count(*) as cnt from board'; // 전체 레코드 수 조회
         let [results] = await dbConn.query(sql);
         totalCount = results[0].cnt;
-        totalPage = Math.ceil(totalCount/pageCount)
+        totalPage = Math.ceil(totalCount/pageCount) //페이지는 올림해야 함. ceil = 올림
         if (page <0) page =0;
-        if (page >= totalPage) totalPage -1;
+        if (page >= totalPage) page = totalPage -1;
         offset = page * pageCount;
     } catch (err) {
         console.error('전체 글 개수 조회 오류:',err)
@@ -82,7 +82,8 @@ router.route('/view/:idx')
         let sql = `select * from board where idx = ${idx}`;
         let [rows] = await dbConn.query(sql);
         if( rows.length == 0) return res.status(400).send('글이 존재하지 않습니다');
-
+        //개행 처리
+        rows[0].content = nl2br(rows[0].content);
         return res.render('view', {row : rows[0]});
     } catch(err) {
         console.error(`${idx} 번호글 조회 오류:`, err)
@@ -135,7 +136,7 @@ router.route('/edit/:idx')
 
 //글 삭제
 router.route('/del/:idx')
-.get(async (req, res)=>{
+.get( (req, res)=>{
     let idx = req.params.idx;
     return res.render('del', {idx:idx});
 })
@@ -146,6 +147,7 @@ router.route('/del/:idx')
     try{
         let sql = `delete from board where idx = ${idx}`;
         let results = await dbConn.query(sql)
+        return res.render('del_res', {error:false});
     } catch(err) {
         console.error('delete 쿼리 오류', err);
         return res.render('del_res', {error:true});

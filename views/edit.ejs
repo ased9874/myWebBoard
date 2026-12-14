@@ -19,9 +19,9 @@
             </tr>
              <tr>
                 <td>내용 : </td>
-                <td><textarea name="content" rows='10' cols='30' required></textarea></td>
+                <td><textarea name="content" rows='10' cols='30' required><%=row.content%></textarea></td>
             </tr>
-                <td colspan="2"><input type="reset" value="초기화"><input type="submit" value="글등록"></td>
+                <td colspan="2"><input type="reset" value="취소" onclick="history.go(-1)"><input type="submit" value="글수정"></td>
             </tr>
         </table>
     </form>
