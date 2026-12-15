@@ -168,7 +168,8 @@ router.route('/view/:idx{/:page}')
 router.route('/edit/:idx')
 .get(async (req,res)=>{
     
-    let idx = req.params.idx;
+    let idx = Number(req.params.idx);
+    let userid = req.session.userid;
 
     //db 연결
     let dbConn = require('../db/dbConnect');
@@ -187,7 +188,7 @@ router.route('/edit/:idx')
     }
 })
 .post( async (req, res)=>{
-    let idx = req.params.idx;
+    let idx = Number(req.params.idx);
     // 세션에서 사용자 아이디 가져오기
     let userid = req.session.userid;
 
@@ -201,7 +202,9 @@ router.route('/edit/:idx')
 
     try{
         //글 수정 쿼리
-        let sql = `update board set title= '${title}', content = '${content}' where idx = ${idx}`;
+        let sql = `update board
+           set title = ${dbConn.escape(title)}, content = ${dbConn.escape(content)}
+           where idx = ${idx} and userid = ${dbConn.escape(userid)}`;
         let [results] = await dbConn.query(sql);
         
         if(results.affectedRows == 0) {
@@ -253,7 +256,7 @@ router.route('/del/:idx')
     try{
         let userid = req.session.userid;
 
-        let sql = `delete from board where idx = ${Number(idx)}and userid = ${dbConn.escape(userid)}`;
+        let sql = `delete from board where idx = ${Number(idx)} and userid = ${dbConn.escape(userid)}`;
         let [results] = await dbConn.query(sql);
 
         if(results.affectedRows == 0) {
