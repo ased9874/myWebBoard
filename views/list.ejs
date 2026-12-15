@@ -12,6 +12,43 @@
         <%= name %>님 환영합니다.
         <input type="submit" value="로그아웃">
     </form>
+    <!-- 조회수 랭킹 -->
+    <h2>조회수 TOP 5</h2>
+
+    <table>
+        <tr>
+            <th>순위</th>
+            <th>제목</th>
+            <th>조회수</th>
+        </tr>
+        <% for(let i = 0; i < ranking.length; i++) { %>
+            <tr>
+                <td><%= i+1 %>위</td>
+                <td>
+                    <a href="/board/view/<%= ranking[i].idx %>/<%= page %>">
+                        <%= ranking[i].title %>
+                    </a>
+                </td>
+                <td><%= ranking[i].hit %></td>
+            </tr>
+        <% } %>
+
+        <% if(ranking.length == 0) { %>
+            <tr>
+                <td colspan="3">등록된 게시글이 없습니다.</td>
+            </tr>
+        <% } %>
+    </table>
+
+    <br>
+    <!-- 게시글 검색 -->
+    <form action="/board/list" method="get">
+        <input type="text" name="keyword" placeholder="제목 검색" value="<%= keyword %>">
+        <input type="submit" value="검색">
+        <a href="/board/list">[전체목록]</a>
+    </form>
+
+    <br>
     <table>
         <tr> 
             <th>번호</th>
@@ -20,13 +57,18 @@
             <th>작성일</th>
             <th>조회</th>
         </tr>
+        <% if(rows.length == 0) { %>
+            <tr>
+                <td colspan="5" align="center">등록된 게시글이 없습니다.</td>
+            </tr>
+        <% } %>
         <% for (let i =0; i < rows.length; i++ ) {
             let row = rows[i];
         %>
         <tr>
             <td><%= row.idx %></td>
             <td><%= row.userid %></td>
-            <td><a href="/board/view/<%= row.idx %>/<%= page %>"><%= row.title %></a></td>
+            <td><a href="/board/view/<%= row.idx %>/<%= page %>?keyword=<%= encodeURIComponent(keyword) %>"><%= row.title %></a></td>
             <td><%= row.reg_date %></td>
             <td><%= row.hit %></td>
         </tr>
@@ -40,12 +82,12 @@
         <tr>
             <td width = "33%">
                 <% if(prev >= 0) { %>
-                <a href="/board/list/<%=prev%>">[이전]</a>
+                <a href="/board/list/<%=prev%>?keyword=<%=encodeURIComponent(keyword)%>">[이전]</a>
                 <% } %>
             </td>
             <td width = "33%">
                 <% if(next < totalPage) { %>
-                <a href="/board/list/<%=next%>">[다음]</a>
+                <a href="/board/list/<%=next%>?keyword=<%=encodeURIComponent(keyword)%>">[다음]</a>
             <% } %>
             </td>
         </tr>

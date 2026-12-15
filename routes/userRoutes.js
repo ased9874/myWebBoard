@@ -13,6 +13,12 @@ router.route('/reg')
     if(!userid || !passwd|| !name|| !email) {
         return res.status(400).send('필수값이 입력되지 않았습니다.');
     }
+    // 이메일 형식 검사
+    let emailCheck = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if(!emailCheck.test(email)) {
+        return res.status(400).send('이메일 형식이 올바르지 않습니다.');
+    }
     //mysql 연결 불러오기
     let dbConn = require('../db/dbConnect');
     //사용자 존재 여부 조회
