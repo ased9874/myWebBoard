@@ -1,0 +1,659 @@
+/* 삼육마당 · Water.css 기본 스타일을 먼저 불러옵니다. */
+@import url("https://cdn.jsdelivr.net/npm/water.css@2/out/light.css");
+
+/* 1. 공통 색상. 기본은 어두운 테마입니다. */
+:root {
+    color-scheme: dark;
+    --background-body: #121315;
+    --panel: #1d1f23;
+    --background: #282b30;
+    --background-alt: #24272c;
+    --border: #34373d;
+    --text-main: #e7e9ee;
+    --text-bright: #fafbff;
+    --text-muted: #aab1be;
+    --links: #76b4ff;
+    --button-base: #30343b;
+    --button-hover: #40454e;
+    --form-placeholder: #939bab;
+    --accent: #0968db;
+    --focus: #63a9ff;
+    --form-text: var(--text-main);
+}
+
+/* 밝은 테마는 <html lang="ko" data-theme="light">로 선택합니다. */
+html[data-theme="light"] {
+    color-scheme: light;
+    --background-body: #f3f5f8;
+    --panel: #fff;
+    --background: #f3f5f8;
+    --background-alt: #f6f8fc;
+    --border: #dfe4eb;
+    --text-main: #252e3b;
+    --text-bright: #171e2a;
+    --text-muted: #586374;
+    --links: #075ebf;
+    --button-base: #e9edf3;
+    --button-hover: #dae1ea;
+    --form-placeholder: #687584;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--background-body);
+}
+
+body {
+    max-width: 800px;
+    margin: 52px auto;
+    padding: 32px;
+    font: 15px/1.6 "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", sans-serif;
+    color: var(--text-main);
+    overflow-wrap: anywhere;
+}
+
+body, .posts, .ranking {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+h1, h2 {
+    color: var(--text-bright);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    margin: 0;
+}
+
+h1 {
+    font-size: 24px;
+}
+
+h2 {
+    font-size: 20px;
+}
+
+a:hover {
+    color: var(--links);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+table {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+table, th, td {
+    border: 0;
+}
+
+tbody tr:nth-child(even) {
+    background: transparent;
+}
+
+td, th {
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+/* 2. 입력창과 버튼 */
+input, button, textarea {
+    margin: 0;
+    max-width: 100%;
+    border-radius: 6px;
+    font: inherit;
+}
+
+input[type="text"], input[type="email"], input[type="password"], textarea {
+    width: 100%;
+    padding: 10px 13px;
+    background: var(--background);
+    color: var(--form-text);
+    border: 1px solid var(--border);
+}
+
+textarea {
+    min-height: 230px;
+    resize: vertical;
+    line-height: 1.8;
+}
+
+input:read-only:not([type="submit"]):not([type="reset"]) {
+    color: var(--text-muted);
+}
+
+button, input[type="submit"], input[type="reset"], .board-title a, body > table + table a {
+    display: inline-block;
+    padding: 9px 18px;
+    border: 0;
+    border-radius: 6px;
+    line-height: 1.5;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+input[type="submit"], .board-title a, body > table + table a {
+    background: var(--accent);
+    color: white;
+}
+
+input[type="submit"]:hover, .board-title a:hover, body > table + table a:hover {
+    background: #0555ba;
+}
+
+input[type="reset"] {
+    margin-right: 8px;
+}
+
+:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+}
+
+/* 3. 목록 상단 */
+body.board {
+    max-width: 1180px;
+    padding: 0 24px;
+    margin: 0 auto 36px;
+    border: 0;
+    background: transparent;
+}
+
+.board header, .board form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.board header {
+    justify-content: space-between;
+    margin-bottom: 28px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.board header h1 {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 22px;
+}
+
+/* 겹친 두 장의 메모 모양 */
+.board header h1::before {
+    content: "";
+    width: 17px;
+    height: 20px;
+    border-radius: 4px;
+    background: var(--accent);
+    box-shadow: 5px -4px 0 var(--links);
+    transform: rotate(9deg);
+    margin: 4px 3px 0 2px;
+}
+
+.board form {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.board header input[type="submit"], .posts form a, .posts table + table a {
+    display: inline-block;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-main);
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.board header input[type="submit"]:hover, .posts form a:hover, .posts table + table a:hover {
+    background: var(--button-base);
+}
+
+/* 4. 왼쪽 자유게시판과 오른쪽 랭킹 */
+.board main {
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+}
+
+.posts, .ranking {
+    min-width: 0;
+    padding: 24px;
+}
+
+.ranking {
+    width: 326px;
+    padding: 24px 20px 14px;
+}
+
+.ranking h2 {
+    font-size: 18px;
+    line-height: 36px;
+    margin: 0 4px 20px;
+}
+
+/* 제목과 검색창은 첫 줄, 표는 둘째 줄, 페이지 이동과 글쓰기는 셋째 줄 */
+.posts {
+    flex: 1;
+    order: -1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 20px 14px;
+}
+
+.board-title {
+    display: contents;
+}
+
+.posts > br {
+    display: none;
+}
+
+.posts form {
+    justify-self: end;
+    width: min(100%, 370px);
+    gap: 7px;
+}
+
+.posts input[name="keyword"] {
+    flex: 1;
+    min-width: 90px;
+    height: 36px;
+    background: var(--background-body);
+}
+
+.posts form input[type="submit"], .posts form a {
+    padding: 0 13px;
+    line-height: 34px;
+    font-size: 13px;
+}
+
+.posts form input[type="submit"] {
+    height: 36px;
+}
+
+.posts table {
+    grid-column: 1 / -1;
+}
+
+.posts table:first-of-type {
+    grid-row: 2;
+}
+
+.posts table + table, .board-title a {
+    grid-row: 3;
+    grid-column: 1 / -1;
+}
+
+.board-title a {
+    justify-self: center;
+    z-index: 1;
+    padding: 9px 25px;
+}
+
+.posts table + table td {
+    padding: 0;
+    text-align: left;
+}
+
+.posts table + table td:last-child {
+    text-align: right;
+}
+
+/* 5. 제목과 작성 정보 */
+.board th, .board td {
+    padding: 15px 6px;
+    font-size: 13px;
+    text-align: center;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.board th {
+    padding: 10px 6px;
+    font-weight: 600;
+    background: var(--background);
+    color: var(--text-main);
+}
+
+.board th:first-child {
+    border-radius: 5px 0 0 5px;
+}
+
+.board th:last-child {
+    border-radius: 0 5px 5px 0;
+}
+
+.board table:first-of-type td {
+    border-bottom: 1px solid var(--border);
+}
+
+.ranking tr:last-child td {
+    border-bottom: none;
+}
+
+.board table:first-of-type tr:hover td {
+    background: var(--background-alt);
+}
+
+.board table:first-of-type td a {
+    display: block;
+    color: var(--text-main);
+    font-size: 14px;
+    font-weight: 600;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+.board table:first-of-type tr:hover a, .board table:first-of-type a:focus-visible {
+    color: var(--links);
+}
+
+.board th:first-child, .board th:last-child {
+    width: 52px;
+}
+
+.posts th:nth-child(2) {
+    width: 15%;
+}
+
+.posts th:nth-child(4) {
+    width: 23%;
+}
+
+.posts td:nth-child(3), .ranking td:nth-child(2) {
+    text-align: left;
+    padding-left: 12px;
+}
+
+.ranking td:first-child:not([colspan]) {
+    color: var(--links);
+    font-weight: bold;
+}
+
+.board td[colspan] {
+    padding: 32px 8px;
+    text-align: center;
+}
+
+/* 6. 로그인, 회원가입, 작성, 수정 */
+body > h1 {
+    margin-bottom: 22px;
+}
+
+body.account, body:has(> form input[name="passwd"]), body:has(> form[name="del"]), body:has(> button) {
+    max-width: 420px;
+    margin: 12vh auto 36px;
+    text-align: center;
+}
+
+body > form td {
+    display: block;
+    width: 100%;
+    padding: 0;
+    margin-bottom: 15px;
+}
+
+body > form td:first-child:not([colspan]) {
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+body > form td[colspan] {
+    text-align: right;
+    margin: 8px 0 0;
+}
+
+body > form:has(input[name="passwd"]) td[colspan] {
+    text-align: center;
+    margin-top: 14px;
+}
+
+body > form:has(input[name="passwd"]) input[type="submit"] {
+    width: 65%;
+}
+
+body > form:has(input[name="passwd"]) input[type="reset"] {
+    width: calc(35% - 12px);
+    padding-inline: 6px;
+}
+
+body > form:not([name="del"]) table, body > form tbody, body > form tr {
+    display: block;
+}
+
+body > form:has(textarea) {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+}
+
+body > form:has(textarea) tr:first-child td:last-child {
+    font-weight: 600;
+}
+
+body > form:has(textarea) input[readonly] {
+    max-width: 220px;
+}
+
+/* 7. 글보기. 기존 표에서 제목을 위로, 본문을 아래로 배치합니다. */
+body:has(> table) > h1 {
+    margin-bottom: 8px;
+    color: var(--links);
+    font-size: 14px;
+}
+
+body > table:first-of-type tbody, body > table + table tbody {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+}
+
+body > table:first-of-type td {
+    padding: 0 5px 0 0;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+body > table:first-of-type tr:nth-child(2) {
+    display: block;
+    order: -1;
+    width: 100%;
+}
+
+body > table:first-of-type tr:nth-child(2) td:last-child {
+    display: block;
+    color: var(--text-bright);
+    font-weight: bold;
+    font-size: 23px;
+    word-break: keep-all;
+}
+
+body > table:first-of-type tr:nth-child(2) td:first-child,
+body > table:first-of-type tr:nth-child(5) td:first-child {
+    display: none;
+}
+
+body > table:first-of-type tr:nth-child(5) {
+    display: block;
+    width: 100%;
+    min-height: 180px;
+    padding: 24px 0;
+    margin: 14px 0 20px;
+    border-block: 1px solid var(--border);
+}
+
+body > table:first-of-type tr:nth-child(5) td {
+    display: block;
+    font-size: 16px;
+    line-height: 1.85;
+    word-break: keep-all;
+    color: var(--text-main);
+}
+
+body > table + table td {
+    padding: 0 4px 0 0;
+}
+
+body > table + table tr:last-child {
+    order: -1;
+    margin-right: auto;
+}
+
+body > table + table a[href*="/edit/"] {
+    background: var(--button-base);
+    color: var(--text-main);
+}
+
+body > table + table a[href*="/del/"], form[name="del"] input[type="submit"] {
+    background: #bc3946;
+}
+
+body > table + table a:hover, form[name="del"] input[type="submit"]:hover {
+    text-decoration: underline;
+}
+
+/* 8. 태블릿과 휴대폰 */
+@media (max-width: 980px) {
+    .board main {
+        flex-direction: column;
+    }
+
+    .posts, .ranking {
+        width: 100%;
+    }
+}
+
+@media (max-width: 640px) {
+    body {
+        margin: 20px auto;
+        padding: 20px;
+    }
+
+    body.board {
+        padding: 0 12px;
+    }
+
+    .board header {
+        margin-bottom: 16px;
+        padding: 16px 0;
+        gap: 6px;
+    }
+
+    .board header h1 {
+        font-size: 19px;
+    }
+
+    .board header form {
+        gap: 6px;
+        font-size: 12px;
+    }
+
+    .board header input[type="submit"] {
+        padding: 6px 9px;
+    }
+
+    .board main {
+        gap: 16px;
+    }
+
+    .posts, .ranking {
+        padding: 16px;
+    }
+
+    .posts {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .posts form {
+        width: 100%;
+        gap: 5px;
+    }
+
+    .posts form a, .posts form input[type="submit"], .posts table + table a {
+        padding-inline: 9px;
+    }
+
+    .posts input[name="keyword"] {
+        padding: 8px;
+    }
+
+    .posts table:first-of-type {
+        grid-row: 3;
+    }
+
+    .posts table + table, .board-title a {
+        grid-row: 4;
+    }
+
+    .board-title a {
+        padding: 8px 17px;
+    }
+
+    .posts table:first-of-type th {
+        display: none;
+    }
+
+    .posts table:first-of-type tr {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 10px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .posts table:first-of-type td {
+        padding: 0 0 13px;
+        font-size: 12px;
+        border: 0;
+    }
+
+    .posts table:first-of-type td:nth-child(3) {
+        order: -1;
+        width: 100%;
+        padding: 13px 0 0;
+    }
+
+    .posts table:first-of-type td:nth-child(5)::before {
+        content: "조회 ";
+    }
+
+    .posts table:first-of-type td[colspan] {
+        padding-top: 14px;
+        width: 100%;
+    }
+
+    .ranking h2 {
+        margin-bottom: 10px;
+    }
+
+    .ranking td {
+        padding: 11px 4px;
+    }
+
+    body > table + table tbody {
+        gap: 10px;
+    }
+
+    body > table + table a {
+        padding: 8px 10px;
+    }
+}

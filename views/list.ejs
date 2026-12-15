@@ -4,14 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>게시판</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
-    <h1>게시판</h1>
+<body class="board">
+    <header>
+        <h1>삼육마당</h1>
     <!-- 사용자 이름 및 로그아웃 버튼-->
     <form action="/users/logout" method="post">
         <%= name %>님 환영합니다.
         <input type="submit" value="로그아웃">
     </form>
+    </header>
+
+    <main>
+        <aside class="ranking">
     <!-- 조회수 랭킹 -->
     <h2>조회수 TOP 5</h2>
 
@@ -25,7 +31,7 @@
             <tr>
                 <td><%= i+1 %>위</td>
                 <td>
-                    <a href="/board/view/<%= ranking[i].idx %>/<%= page %>">
+                    <a href="/board/view/<%= ranking[i].idx %>/<%= page %>?keyword=<%= encodeURIComponent(keyword) %>">
                         <%= ranking[i].title %>
                     </a>
                 </td>
@@ -39,8 +45,14 @@
             </tr>
         <% } %>
     </table>
+</aside>
 
-    <br>
+<section class="posts">
+
+    <div class="board-title">
+        <h2>자유게시판</h2>
+        <a href="/board/write">글쓰기</a>
+    </div>
     <!-- 게시글 검색 -->
     <form action="/board/list" method="get">
         <input type="text" name="keyword" placeholder="제목 검색" value="<%= keyword %>">
@@ -48,7 +60,7 @@
         <a href="/board/list">[전체목록]</a>
     </form>
 
-    <br>
+    
     <table>
         <tr> 
             <th>번호</th>
@@ -69,7 +81,7 @@
             <td><%= row.idx %></td>
             <td><%= row.userid %></td>
             <td><a href="/board/view/<%= row.idx %>/<%= page %>?keyword=<%= encodeURIComponent(keyword) %>"><%= row.title %></a></td>
-            <td><%= row.reg_date %></td>
+            <td><%= row.reg_date.toLocaleString('ko-KR') %></td>
             <td><%= row.hit %></td>
         </tr>
         <% } %>
@@ -78,20 +90,21 @@
         let prev = Number(page)-1;
         let next = Number(page)+1;
     %>
-    <table>
-        <tr>
-            <td width = "33%">
-                <% if(prev >= 0) { %>
-                <a href="/board/list/<%=prev%>?keyword=<%=encodeURIComponent(keyword)%>">[이전]</a>
-                <% } %>
-            </td>
-            <td width = "33%">
-                <% if(next < totalPage) { %>
-                <a href="/board/list/<%=next%>?keyword=<%=encodeURIComponent(keyword)%>">[다음]</a>
-            <% } %>
-            </td>
-        </tr>
-    </table>
-    <a href="/board/write">[글쓰기]</a>
+            <table>
+                <tr>
+                    <td width="33%">
+                        <% if(prev >= 0) { %>
+                            <a href="/board/list/<%=prev%>?keyword=<%=encodeURIComponent(keyword)%>">[이전]</a>
+                        <% } %>
+                    </td>
+                    <td width="33%">
+                        <% if(next < totalPage) { %>
+                            <a href="/board/list/<%=next%>?keyword=<%=encodeURIComponent(keyword)%>">[다음]</a>
+                        <% } %>
+                    </td>
+                </tr>
+            </table>
+        </section>
+    </main>
 </body>
 </html>
