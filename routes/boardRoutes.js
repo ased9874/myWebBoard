@@ -175,7 +175,7 @@ router.route('/edit/:idx')
     let dbConn = require('../db/dbConnect');
 
     try{
-        let sql = `select * from board where idx = ${idx}`;
+        let sql = `select * from board where idx = ${idx} and userid = ${dbConn.escape(userid)}`;
         let [rows] = await dbConn.query(sql);
         if(rows.length == 0) {
             return res.status(403).send('글이 없거나 수정 권한이 없습니다.');
